@@ -1,88 +1,26 @@
-// const Button = ({
-//     text,
-//     onClick,
-//     type = "button",
-//     variant = "primary",
-//   }) => {
-//     const baseStyle =
-//       "px-6 py-3 rounded-lg font-semibold transition";
-  
-//     const variants = {
-//       primary:
-//         "bg-blue-600 text-white hover:bg-blue-700",
-//       secondary:
-//         "bg-white text-blue-600 border border-blue-600 hover:bg-blue-50",
-//     };
-  
-//     return (
-//       <button
-//         type={type}
-//         onClick={onClick}
-//         className={`${baseStyle} ${variants[variant]}`}
-//       >
-//         {text}
-//       </button>
-//     );
-//   };
-  
-//   export default Button;
-  
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
+const variants = {
+  primary: "bg-brand-blue text-white hover:bg-brand-blue-dark shadow-sm",
+  navy: "bg-brand-navy text-white hover:bg-brand-ink shadow-sm",
+  outline: "bg-white text-brand-blue border border-brand-blue/50 hover:bg-brand-sky",
+  whatsapp: "bg-[#25D366] text-white hover:bg-[#1EBE5A]",
+  ghost: "text-brand-blue hover:bg-brand-sky",
+};
+const sizes = {
+  sm: "px-4 py-2 text-sm",
+  md: "px-5 py-3 text-sm sm:text-base",
+  lg: "px-7 py-4 text-base",
+};
 
+/** Link-or-button. Use `to` for internal routes, `href` for external. */
+const Btn = ({ to, href, variant = "primary", size = "md", arrow = false, className = "", children, ...rest }) => {
+  const cls = `inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[.98] ${variants[variant]} ${sizes[size]} ${className}`;
+  const content = (<>{children}{arrow && <ArrowRight className="w-4 h-4" aria-hidden="true" />}</>);
+  if (to) return <Link to={to} className={cls} {...rest}>{content}</Link>;
+  if (href) return <a href={href} className={cls} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" {...rest}>{content}</a>;
+  return <button type="button" className={cls} {...rest}>{content}</button>;
+};
 
-
-import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
-import { cva } from "class-variance-authority";
-
-import { cn } from "@/lib/utils";
-
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ring-offset-background",
-  {
-    variants: {
-      variant: {
-        default:
-          "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost:
-          "hover:bg-accent hover:text-accent-foreground",
-        link:
-          "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-);
-
-const Button = React.forwardRef(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button";
-
-    return (
-      <Comp
-        ref={ref}
-        className={cn(buttonVariants({ variant, size, className }))}
-        {...props}
-      />
-    );
-  }
-);
-
-Button.displayName = "Button";
-
-export { Button, buttonVariants };
+export default Btn;

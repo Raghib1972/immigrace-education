@@ -7,12 +7,29 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+  			hand: ['Caveat', 'cursive']
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			brand: {
+  				navy: '#0F2557',
+  				ink: '#1B2A4A',
+  				blue: '#2347D0',
+  				'blue-dark': '#1A37A8',
+  				sky: '#EAF0FF',
+  				peach: '#FFF1EA',
+  				mint: '#E7F7F0',
+  				lilac: '#F0ECFF',
+  				orange: '#F26B2A',
+  				green: '#10A37F',
+  				muted: '#5B6784'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

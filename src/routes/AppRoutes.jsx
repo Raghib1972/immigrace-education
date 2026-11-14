@@ -1,53 +1,85 @@
+import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
 
-import { Route, Routes } from "react-router-dom";
-
-import About from "../pages/About";
-import CareerCounselling from "../pages/CareerCounselling";
-import Contact from "../pages/Contact";
 import Home from "../pages/Home";
-import StudyAbroad from "../pages/StudyAbroad";
-import SuccessStories from "../pages/SuccessStories";
-import TestPreparation from "../pages/TestPreparation";
+const About = lazy(() => import("../pages/About"));
+const Contact = lazy(() => import("../pages/Contact"));
+const Blog = lazy(() => import("../pages/Blog"));
+const SuccessStories = lazy(() => import("../pages/SuccessStories"));
+const PrivacyPolicy = lazy(() => import("../pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("../pages/TermsOfService"));
+const RefundPolicy = lazy(() => import("../pages/RefundPolicy"));
+const NotFound = lazy(() => import("../pages/NotFound"));
+const Career = lazy(() => import("../pages/Career"));
+const CareerReport = lazy(() => import("../pages/CareerReport"));
+const CareerArea = lazy(() => import("../pages/CareerArea"));
+const CareerCounselling = lazy(() => import("../pages/CareerCounselling"));
+const CourseFinder = lazy(() => import("../pages/CourseFinder"));
+const StudyAbroad = lazy(() => import("../pages/StudyAbroad"));
+const CountryDetail = lazy(() => import("../pages/CountryDetail"));
+const EligibilityChecker = lazy(() => import("../pages/EligibilityChecker"));
+const CountryQuiz = lazy(() => import("../pages/CountryQuiz"));
+const Preparation = lazy(() => import("../pages/Preparation"));
+const TestPrepDetail = lazy(() => import("../pages/TestPrepDetail"));
+const TestSelector = lazy(() => import("../pages/TestSelector"));
+const Languages = lazy(() => import("../pages/Languages"));
+const MockTest = lazy(() => import("../pages/MockTest"));
+const BlogPost = lazy(() => import("../pages/BlogPost"));
+const FAQs = lazy(() => import("../pages/FAQs"));
 
-import NotFound from "../pages/NotFound";
-import Schools from "../pages/Schools";
-import Services from "../pages/Services";
-import Blog from "../pages/Blog";
-import PrivacyPolicy from "../pages/PrivacyPolicy";
-import TermsOfService from "../pages/TermsOfService";
-import RefundPolicy from "../pages/RefundPolicy";
-import CountryDetails from "../pages/CountryDetails";
+const Fallback = () => (
+  <div className="grid place-items-center min-h-screen" role="status" aria-label="Loading"><span className="w-9 h-9 rounded-full border-4 border-brand-sky border-t-brand-blue animate-spin" /></div>
+);
 
+const AppRoutes = () => (
+  <Suspense fallback={<Fallback />}>
+  <Routes>
+    <Route path="/" element={<Home />} />
 
+    {/* Pathway 1 - Career */}
+    <Route path="/career" element={<Career />} />
+    <Route path="/career/report" element={<CareerReport />} />
+    <Route path="/career/counselling" element={<CareerCounselling />} />
+    <Route path="/career/areas/:slug" element={<CareerArea />} />
+    <Route path="/career-counselling" element={<Navigate to="/career/counselling" replace />} />
 
+    {/* Pathway 2 - Education */}
+    <Route path="/education" element={<CourseFinder />} />
 
-const AppRoutes = () => {
-  return (
-    <Routes>
-      {/* MAIN PAGES */}
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/career-counselling" element={<CareerCounselling />} />
-      <Route path="/study-abroad" element={<StudyAbroad />} />
-      <Route path="/study-abroad/:id" element={<CountryDetails />} />
-      <Route path="/test-preparation" element={<TestPreparation />} />
-      <Route path="/blog" element={<Blog />} />
+    {/* Pathway 3 - Study abroad */}
+    <Route path="/study-abroad" element={<StudyAbroad />} />
+    <Route path="/study-abroad/eligibility" element={<EligibilityChecker />} />
+    <Route path="/study-abroad/country-quiz" element={<CountryQuiz />} />
+    <Route path="/study-abroad/:slug" element={<CountryDetail />} />
 
-      <Route path="/success-stories" element={<SuccessStories />} />
-      <Route path="/contact" element={<Contact />} />
+    {/* Pathway 4 - Preparation */}
+    <Route path="/preparation" element={<Preparation />} />
+    <Route path="/preparation/test-selector" element={<TestSelector />} />
+    <Route path="/preparation/languages" element={<Languages />} />
+    <Route path="/preparation/mock-test" element={<MockTest />} />
+    <Route path="/preparation/:test" element={<TestPrepDetail />} />
+    <Route path="/test-preparation" element={<Navigate to="/preparation" replace />} />
 
-      {/* OPTIONAL / EXTRA */}
-      <Route path="/schools" element={<Schools />} />
-      <Route path="/services" element={<Services />} />
+    {/* Resources */}
+    <Route path="/resources" element={<Navigate to="/blog" replace />} />
+    <Route path="/resources/faqs" element={<FAQs />} />
+    <Route path="/blog" element={<Blog />} />
+    <Route path="/blog/:slug" element={<BlogPost />} />
+    <Route path="/success-stories" element={<SuccessStories />} />
 
-      {/* 404 PAGE (ALWAYS LAST) */}
-      <Route path="/privacy" element={<PrivacyPolicy />} />
-       <Route path="/terms" element={<TermsOfService />} />
-       <Route path="/refund" element={<RefundPolicy />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-};
+    {/* Company */}
+    <Route path="/about" element={<About />} />
+    <Route path="/contact" element={<Contact />} />
+    <Route path="/privacy" element={<PrivacyPolicy />} />
+    <Route path="/terms" element={<TermsOfService />} />
+    <Route path="/refund" element={<RefundPolicy />} />
 
+    {/* Retired pages */}
+    <Route path="/services" element={<Navigate to="/" replace />} />
+    <Route path="/schools" element={<Navigate to="/" replace />} />
+
+    <Route path="*" element={<NotFound />} />
+  </Routes>
+  </Suspense>
+);
 export default AppRoutes;
-

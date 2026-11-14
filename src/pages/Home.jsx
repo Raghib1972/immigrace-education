@@ -1,30 +1,24 @@
-
+import Seo from "../components/common/Seo";
 import Hero from "../components/home/Hero";
-import Services from "../components/home/Services";
-import WhyChooseUs from "../components/home/WhyChooseUs";
-import Countries from "../components/home/Countries";
+import Pathways from "../components/home/Pathways";
+import Journey from "../components/home/Journey";
+import GlobalOpportunities from "../components/home/GlobalOpportunities";
+import TestPrepStrip from "../components/home/TestPrepStrip";
+import TrustStrip from "../components/home/TrustStrip";
 import Testimonials from "../components/home/Testimonials";
-import ContactCTA from "../components/common/ContactCTA";
+import FinalCTA from "../components/home/FinalCTA";
 
-const Home = () => {
-  return (
-    <div className="pt-24 overflow-hidden">
-      <Hero />
-      <div className="animate-fade-in">
-        <Services />
-      </div>
-      <div className="animate-fade-in">
-        <WhyChooseUs />
-      </div>
-      <div className="animate-fade-in">
-        <Countries />
-      </div>
-      <div className="animate-fade-in">
-        <Testimonials />
-      </div>
-      <ContactCTA />
-    </div>
-  );
-};
-
+const Home = () => (
+  <>
+    <Seo description="Discover the career, education and global opportunities that fit you. Career assessment, study abroad guidance and IELTS, PTE, TOEFL preparation." />
+    <Hero />
+    <Pathways />
+    <Journey />
+    <GlobalOpportunities />
+    <TestPrepStrip />
+    <TrustStrip />
+    <Testimonials />
+    <FinalCTA />
+  </>
+);
 export default Home;

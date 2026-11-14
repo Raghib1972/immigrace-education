@@ -1,137 +1,41 @@
+import { CalendarCheck, ClipboardList, MessagesSquare } from "lucide-react";
+import Seo from "../components/common/Seo";
+import Breadcrumbs from "../components/common/Breadcrumbs";
+import BookingForm from "../components/common/BookingForm";
+import SectionHeader from "../components/common/SectionHeader";
 
-import ContactCTA from "../components/common/ContactCTA";
+const HOW = [
+  { icon: ClipboardList, title: "Share your goals", text: "Fill the short form or take the career assessment first." },
+  { icon: CalendarCheck, title: "We schedule a call", text: "A counsellor contacts you on WhatsApp to fix a time that suits you and your family." },
+  { icon: MessagesSquare, title: "Get honest guidance", text: "We go through your options, including staying in India, with no pressure to enrol." },
+];
 
-// Images
-import careerImg from "../assets/career/Career Counselling.jpg";
-import processImg from "../assets/career/Our Counselling Process.jpg";
-import mattersImg from "../assets/career/Why Career Counselling Matters.jpg";
-
-const CareerCounselling = () => {
-  const steps = [
-    {
-      step: "01",
-      title: "Career Assessment",
-      desc: "We evaluate your interests, strengths, aptitude and personality.",
-    },
-    {
-      step: "02",
-      title: "One-on-One Counselling",
-      desc: "Personal session with expert counsellors to understand your goals.",
-    },
-    {
-      step: "03",
-      title: "Career Path Planning",
-      desc: "Clear roadmap of courses, skills and future opportunities.",
-    },
-    {
-      step: "04",
-      title: "Action & Guidance",
-      desc: "Next steps for education, exams, colleges or overseas options.",
-    },
-  ];
-
-  const benefits = [
-    "Clarity before choosing a course or country",
-    "Avoid wrong career decisions",
-    "Personalized guidance (not generic advice)",
-    "Ethical and transparent counselling",
-    "Support for both students and parents",
-  ];
-
-  return (
-    <div className="bg-white">
-
-      {/* ===== HERO SECTION ===== */}
-      <section
-        className="relative h-[80vh] md:h-[85vh] flex items-center justify-center bg-cover"
-        style={{
-          backgroundImage: `url(${careerImg})`,
-          backgroundPosition: "top center", // ✅ FACE FIX
-        }}
-      >
-        {/* Overlay (light for face visibility) */}
-        <div className="absolute inset-0 bg-black/45"></div>
-
-        <div className="relative z-10 text-center text-white px-6">
-          <h1 className="text-4xl md:text-5xl font-medium mb-4 tracking-tight">
-            Career <span className="text-blue-300">Counselling</span>
-          </h1>
-
-          <p className="max-w-3xl mx-auto text-lg text-gray-200 leading-relaxed font-light">
-            Helping students make informed career decisions before choosing
-            courses, colleges or countries.
-          </p>
-        </div>
-      </section>
-
-      {/* ===== PROCESS SECTION ===== */}
-      <section
-        className="relative py-28 bg-cover"
-        style={{
-          backgroundImage: `url(${processImg})`,
-          backgroundPosition: "top center",
-        }}
-      >
-        <div className="absolute inset-0 bg-white/90"></div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-medium text-center mb-14 tracking-tight">
-            Our Counselling Process
-          </h2>
-
-          <div className="grid md:grid-cols-4 gap-8">
-            {steps.map((item, index) => (
-              <div
-                key={index}
-                className="bg-white p-6 rounded-xl shadow-sm text-center hover:shadow-md transition"
-              >
-                <div className="text-blue-500 text-2xl font-semibold mb-3">
-                  {item.step}
-                </div>
-
-                <h3 className="font-medium mb-2 text-gray-900">
-                  {item.title}
-                </h3>
-
-                <p className="text-gray-600 text-sm leading-relaxed font-light">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== WHY IT MATTERS ===== */}
-      <section
-        className="relative py-28 bg-cover"
-        style={{
-          backgroundImage: `url(${mattersImg})`,
-          backgroundPosition: "top center",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/55"></div>
-
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-white">
-          <h2 className="text-3xl font-medium text-center mb-10 tracking-tight">
-            Why Career Counselling Matters
-          </h2>
-
-          <ul className="grid md:grid-cols-2 gap-6 text-lg font-light">
-            {benefits.map((item, index) => (
-              <li key={index} className="flex items-start gap-3">
-                <span className="text-blue-300 font-semibold">✔</span>
-                {item}
-              </li>
-            ))}
+const CareerCounselling = () => (
+  <>
+    <Seo title="Career Counselling" description="Book a free 1:1 career counselling session with Immigrace. Online or in-person, for students and parents." />
+    <section className="hero-wash">
+      <div className="wrap py-8 sm:py-12 grid lg:grid-cols-[1.2fr_1fr] gap-8 items-start">
+        <div>
+          <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Career Discovery", to: "/career" }, { label: "Counselling" }]} />
+          <h1 className="mt-6 t-h1 font-extrabold text-brand-navy tracking-tight">Talk to a career counsellor</h1>
+          <p className="mt-4 t-lead text-brand-ink max-w-xl">A free first session to understand your interests, discuss your options and plan next steps. Online or in-person, for students and parents.</p>
+          <ul className="mt-5 space-y-2 text-brand-ink text-sm">
+            <li>Free 1:1 guidance</li><li>Honest advice, not sales pressure</li><li>Covers India and global options</li>
           </ul>
         </div>
-      </section>
-
-      {/* ===== CTA ===== */}
-      <ContactCTA />
-    </div>
-  );
-};
-
+        <BookingForm type="career-counselling" source="career-counselling" />
+      </div>
+    </section>
+    <section className="section">
+      <div className="wrap">
+        <SectionHeader title="How it works" />
+        <ol className="grid md:grid-cols-3 gap-5">
+          {HOW.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="rounded-2xl bg-brand-sky/60 p-6"><Icon className="w-8 h-8 text-brand-blue" /><h3 className="mt-3 font-extrabold text-brand-navy">{i + 1}. {title}</h3><p className="mt-1 text-sm text-brand-muted">{text}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </>
+);
 export default CareerCounselling;

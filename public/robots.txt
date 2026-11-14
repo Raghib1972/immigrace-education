@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /career/report
+
+Sitemap: https://immigraceducation.com/sitemap.xml

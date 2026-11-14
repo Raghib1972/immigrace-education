@@ -1,32 +1,18 @@
-import { Link } from "react-router-dom";
+import Seo from "../components/common/Seo";
+import Btn from "../components/common/Button";
 
-const NotFound = () => {
-  return (
-    <section className="min-h-screen flex items-center justify-center bg-gray-50 px-6">
-      <div className="text-center max-w-md">
-        
-        <h1 className="text-6xl font-bold text-blue-600 mb-4">
-          404
-        </h1>
-
-        <h2 className="text-2xl font-semibold mb-3">
-          Page Not Found
-        </h2>
-
-        <p className="text-gray-600 mb-6">
-          The page you are looking for does not exist or has been moved.
-        </p>
-
-        <Link
-          to="/"
-          className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
-        >
-          Go Back Home
-        </Link>
-
+const NotFound = () => (
+  <section className="hero-wash">
+    <Seo title="Page not found" noindex />
+    <div className="wrap py-20 sm:py-28 text-center max-w-xl">
+      <p className="text-5xl font-black text-brand-blue">404</p>
+      <h1 className="mt-3 t-h2 font-extrabold text-brand-navy">We couldn't find that page</h1>
+      <p className="mt-3 text-brand-muted">It may have moved or the link may be wrong. Let's get you back on track.</p>
+      <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <Btn to="/" variant="navy" arrow>Go to Home</Btn>
+        <Btn to="/career" variant="outline">Discover My Path</Btn>
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);
 export default NotFound;

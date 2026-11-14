@@ -1,145 +1,54 @@
+import { Check, Eye, Heart, Target } from "lucide-react";
+import Seo from "../components/common/Seo";
+import Breadcrumbs from "../components/common/Breadcrumbs";
+import Btn from "../components/common/Button";
+import SectionHeader from "../components/common/SectionHeader";
+import { JOURNEY } from "../data/homeData";
 
-const About = () => {
-  return (
-    <section className="bg-white">
-      {/* HERO SECTION */}
-      <div
-        className="relative text-white py-32 px-6 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/about/about-hero.jpg')",
-        }}
-      >
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-black/60"></div>
+const DIFF = ["Career-first counselling approach", "Ethical and transparent guidance", "No false promises or guarantees", "Student and parent trust focused", "Global education awareness"];
+const VALUES = [
+  { icon: Eye, title: "Our philosophy", text: "Choosing a career or study destination is one of the most important decisions in a student's life. It should be made with clarity, awareness and honesty, not pressure or misinformation.", tint: "bg-brand-sky" },
+  { icon: Target, title: "Our mission", text: "To empower students with accurate career guidance, global education awareness and ethical counselling so they can make confident, informed decisions about their future.", tint: "bg-brand-lilac" },
+  { icon: Heart, title: "Our promise", text: "We guide you, we don't push. Your goals come first, and we'll tell you when another path may suit you better.", tint: "bg-brand-peach" },
+];
 
-        {/* Content */}
-        <div className="relative max-w-6xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
-            About Immigrace Education
-          </h1>
-          <p className="text-xl max-w-3xl mx-auto text-gray-200">
-            A guidance-first education consultancy committed to ethical,
-            transparent, and student-centric career counselling.
-          </p>
-        </div>
+const About = () => (
+  <>
+    <Seo title="About Us" description="Immigrace is a guidance-first education consultancy offering ethical, transparent, student-centric career counselling and study abroad support." />
+    <section className="hero-wash"><div className="wrap pt-5 pb-12">
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "About" }]} />
+      <div className="mt-8 max-w-3xl">
+        <p className="text-xs sm:text-sm font-semibold tracking-wide text-brand-navy/80">CLARITY TODAY. A BRIGHTER TOMORROW.</p>
+        <h1 className="mt-2 t-h1 font-extrabold text-brand-navy tracking-tight">About Immigrace</h1>
+        <p className="mt-4 text-xl text-brand-ink">A guidance-first education consultancy committed to ethical, transparent and student-centric career counselling.</p>
       </div>
+    </div></section>
 
-      {/* WHO WE ARE */}
-      <div className="py-20 px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="text-3xl font-bold mb-6">Who We Are</h2>
-            <p className="text-gray-700 leading-relaxed mb-4">
-              Immigrace Education is an education and career guidance
-              organization focused on helping students and parents make
-              informed decisions about careers, higher education, and global
-              study opportunities.
-            </p>
-            <p className="text-gray-700 leading-relaxed">
-              We do not believe in selling admissions. Our approach begins with
-              understanding the student’s strengths, interests, and long-term
-              goals before recommending any career path or country.
-            </p>
-          </div>
-
-          <div className="bg-gray-50 p-8 rounded-2xl shadow">
-            <h3 className="text-xl font-semibold mb-4">
-              What Makes Us Different
-            </h3>
-            <ul className="space-y-3 text-gray-700">
-              <li>✔ Career-first counselling approach</li>
-              <li>✔ Ethical & transparent guidance</li>
-              <li>✔ No false promises or guarantees</li>
-              <li>✔ Student & parent trust focused</li>
-              <li>✔ Global education awareness</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* OUR PHILOSOPHY */}
-<div className="py-20 px-6">
-  <div
-    className="relative max-w-6xl mx-auto h-[350px] rounded-2xl overflow-hidden bg-cover bg-center"
-    style={{
-      backgroundImage: "url('/images/about/philosophy.jpg')",
-    }}
-  >
-    {/* Dark overlay */}
-    <div className="absolute inset-0 bg-black/65"></div>
-
-    {/* Text Content */}
-    <div className="relative h-full flex items-center justify-center text-center px-6">
+    <section className="section"><div className="wrap grid lg:grid-cols-2 gap-10 items-center">
       <div>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-          Our Philosophy
-        </h2>
-        <p className="text-lg md:text-xl text-gray-200 max-w-4xl mx-auto leading-relaxed">
-          We believe that choosing a career or study destination is one of the
-          most important decisions in a student’s life. That decision should be
-          made with clarity, awareness, and honesty — not pressure or
-          misinformation.
-        </p>
+        <h2 className="t-h2 font-extrabold text-brand-navy tracking-tight">Who we are</h2>
+        <p className="mt-4 text-brand-ink leading-relaxed">Immigrace is an education and career guidance organisation that helps students and parents make informed decisions about careers, higher education and global study opportunities.</p>
+        <p className="mt-4 text-brand-ink leading-relaxed">We don't believe in selling admissions. We begin by understanding a student's strengths, interests and long-term goals, and only then discuss career paths and countries.</p>
       </div>
-    </div>
-  </div>
-</div>
-{/* OUR MISSION */}
-<div className="py-20 px-6">
-  <div
-    className="relative max-w-6xl mx-auto h-[350px] rounded-2xl overflow-hidden bg-cover bg-center"
-    style={{
-      backgroundImage: "url('/images/about/mission.jpg')",
-    }}
-  >
-    {/* Dark Overlay */}
-    <div className="absolute inset-0 bg-blue-900/70"></div>
-
-    {/* Text Content */}
-    <div className="relative h-full flex items-center justify-center text-center px-6">
-      <div>
-        <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-          Our Mission
-        </h3>
-        <p className="text-lg md:text-xl text-blue-100 max-w-4xl mx-auto leading-relaxed">
-          To empower students with accurate career guidance, global education
-          awareness, and ethical counselling so they can make confident,
-          informed decisions about their future.
-        </p>
+      <div className="rounded-2xl bg-brand-mint/70 p-6 sm:p-8">
+        <h3 className="text-xl font-extrabold text-brand-navy">What makes us different</h3>
+        <ul className="mt-4 space-y-3">{DIFF.map((d) => <li key={d} className="flex gap-3 text-brand-ink"><Check className="w-5 h-5 text-brand-green shrink-0 mt-0.5" />{d}</li>)}</ul>
       </div>
-    </div>
-  </div>
-</div>
+    </div></section>
 
-      {/* CTA */}
-<div
-  className="relative py-24 px-6 text-center text-white bg-cover bg-center"
-  style={{
-    backgroundImage: "url('/images/about/cta-career-guidance.jpg')",
-  }}
->
-  {/* Overlay for text visibility */}
-  <div className="absolute inset-0 bg-indigo-900/80"></div>
+    <section className="pb-12"><div className="wrap grid md:grid-cols-3 gap-5">
+      {VALUES.map(({ icon: Icon, title, text, tint }) => <div key={title} className={`rounded-2xl p-6 ${tint}`}><Icon className="w-8 h-8 text-brand-blue" /><h3 className="mt-3 text-xl font-extrabold text-brand-navy">{title}</h3><p className="mt-2 text-sm text-brand-ink leading-relaxed">{text}</p></div>)}
+    </div></section>
 
-  {/* Content */}
-  <div className="relative max-w-4xl mx-auto">
-    <h2 className="text-3xl md:text-4xl font-bold mb-4">
-      Need Career Guidance?
-    </h2>
-    <p className="text-lg md:text-xl mb-8 text-indigo-100">
-      Speak to our expert counsellors and take the first step toward a
-      well-informed future.
-    </p>
-    <a
-      href="/contact"
-      className="inline-block bg-white text-indigo-700 font-semibold px-10 py-4 rounded-full shadow hover:bg-gray-100 transition"
-    >
-      Book Free Consultation
-    </a>
-  </div>
-</div>
-    </section>
-  );
-};
+    <section className="bg-brand-sky/50"><div className="wrap section">
+      <SectionHeader title="How we work with you" subtitle="From self-discovery to global opportunities, we're with you at every step." />
+      <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{JOURNEY.map((s, i) => <li key={s.title} className="rounded-2xl bg-white p-5 shadow-sm"><span className="w-8 h-8 rounded-full bg-brand-navy text-white text-sm font-bold grid place-items-center">{i + 1}</span><h3 className="mt-3 font-extrabold text-brand-navy">{s.title}</h3><p className="mt-1 text-sm text-brand-muted">{s.text}</p></li>)}</ol>
+    </div></section>
 
+    <section className="bg-brand-peach/70"><div className="wrap py-12 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div><h2 className="t-h2 font-extrabold text-brand-navy tracking-tight">Need career guidance?</h2><p className="mt-2 text-brand-ink">Speak to our counsellors and take the first step toward a well-informed future.</p></div>
+      <Btn to="/career/counselling" variant="navy" size="lg" arrow>Book a Free Consultation</Btn>
+    </div></section>
+  </>
+);
 export default About;
