@@ -10,7 +10,7 @@ export const FAQ_GROUPS = [
     { q: "What happens to my answers?", a: "We store your details to send you the report and help our counsellors guide you. See our Privacy Policy for how we handle data." },
   ]},
   { id: "abroad", title: "Study abroad", items: [
-    { q: "Which countries do you cover?", a: "We currently have detailed guidance for Australia and New Zealand. Canada, the USA, the UK and Germany are coming soon, and our counsellors can discuss them with you today." },
+    { q: "Which countries do you cover?", a: "We have detailed guides for Australia, New Zealand, Canada, the USA, the UK and Germany. Our counsellors can also talk you through other destinations." },
     { q: "Can you guarantee admission or a visa?", a: "No, and be careful with anyone who does. Admissions and visas are decided by universities and immigration authorities. We help you prepare the strongest honest application." },
     { q: "How much money do I need to show for Australia or New Zealand?", a: "As a guide, Australia's living-cost benchmark is about AUD 29,710 per year and New Zealand's is about NZD 20,000, plus tuition and travel. Always confirm current amounts with the official immigration sites." },
     { q: "Can I work while studying?", a: "Yes, with limits. Australia generally allows up to 48 hours per fortnight in term and New Zealand allows up to 25 hours per week. Do not depend on work income to pay tuition." },

@@ -7,6 +7,7 @@ import Accordion from "../components/common/Accordion";
 import PlanCards from "../components/prep/PlanCards";
 import NotFound from "./NotFound";
 import { TESTS, LAST_CHECKED } from "../data/prepData";
+import heroImg from "../assets/hero/testprepation.jpg";
 
 const H2 = ({ children }) => <h2 className="t-h2 font-extrabold text-brand-navy tracking-tight mb-5">{children}</h2>;
 
@@ -20,11 +21,16 @@ const TestPrepDetail = () => {
       <section className={`bg-gradient-to-br ${t.tint} text-white`}>
         <div className="wrap pt-5 pb-10 sm:pb-14">
           <div className="[&_*]:!text-white/80"><Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Prepare", to: "/preparation" }, { label: t.name }]} /></div>
-          <h1 className="mt-8 t-h1 font-extrabold tracking-tight">{t.name} Preparation</h1>
+          <div className="mt-8 grid lg:grid-cols-[1.4fr_0.6fr] gap-8 items-center">
+          <div>
+          <h1 className="t-h1 font-extrabold tracking-tight">{t.name} Preparation</h1>
           <p className="mt-2 text-xl text-white/90 max-w-2xl">{t.tagline}</p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             <Btn href="#courses" variant="outline" size="lg" onClick={(e) => { e.preventDefault(); document.getElementById("courses")?.scrollIntoView({ behavior: "smooth" }); }}>View Courses</Btn>
             <Btn to="/preparation/mock-test" variant="ghost" size="lg" className="!text-white hover:!bg-white/10 border border-white/40">Try a Mini Mock Test</Btn>
+          </div>
+          </div>
+          <img src={heroImg} alt="Students preparing together at a table" width="1600" height="1108" className="hidden lg:block w-full h-52 object-cover rounded-3xl border-4 border-white/30 shadow-xl" />
           </div>
         </div>
       </section>

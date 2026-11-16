@@ -2,8 +2,10 @@ import { CalendarCheck, Laptop, Users } from "lucide-react";
 import Btn from "../common/Button";
 
 const FinalCTA = () => (
-  <section className="bg-brand-peach/70">
-    <div className="wrap py-10 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-6">
+  <section className="relative overflow-hidden bg-brand-peach/70">
+    <img src="/images/cta/contact-cta-bg.jpg" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+    <div className="absolute inset-0 bg-gradient-to-r from-brand-peach via-brand-peach/80 to-brand-peach/40" aria-hidden="true" />
+    <div className="relative wrap py-10 sm:py-12 flex flex-col lg:flex-row items-center justify-between gap-6">
       <div className="text-center lg:text-left">
         <h2 className="t-h2 font-extrabold text-brand-navy tracking-tight">Still unsure? That's okay.</h2>
         <p className="mt-2 text-brand-ink">Let's talk about your goals and explore the best options for you.</p>

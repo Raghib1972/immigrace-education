@@ -32,7 +32,9 @@ const Contact = () => {
   return (
     <>
       <Seo title="Contact Us" description="Book a free consultation or send us a message. Call, WhatsApp, email or visit us in Malviya Nagar, New Delhi." />
-      <section className="hero-wash"><div className="wrap pt-5 pb-8">
+      <section className="hero-wash relative overflow-hidden">
+        <img src="/images/contact/contact-bg.jpg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-20" />
+        <div className="relative wrap pt-5 pb-8">
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Contact" }]} />
         <h1 className="mt-8 t-h1 font-extrabold text-brand-navy tracking-tight">Let's talk about your goals</h1>
         <p className="mt-3 max-w-2xl t-lead text-brand-ink">Book a free 1:1 session, online or in person. For students and parents.</p>

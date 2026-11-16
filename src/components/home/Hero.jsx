@@ -1,13 +1,47 @@
+import { useEffect, useState } from "react";
 import { Lightbulb, GraduationCap, Globe2, Plane, BarChart3 } from "lucide-react";
 import Btn from "../common/Button";
+import studyAbroadImg from "../../assets/hero/StudyAbroad.jpg";
+import globalImg from "../../assets/hero/Global.jpg";
+import testPrepImg from "../../assets/hero/testprepation.jpg";
+import careerImg from "../../assets/hero/Career-Counseling.jpg";
 
 // Drop a student photo (transparent PNG/WebP) at src/assets/hero/student.* and it appears automatically.
 const found = import.meta.glob("../../assets/hero/student.{png,webp,jpg}", { eager: true, import: "default" });
 const studentImg = Object.values(found)[0];
 
+// Hero photo slides (used when no transparent student photo is dropped in src/assets/hero/).
+const SLIDES = [
+  { src: studyAbroadImg, label: "Study abroad" },
+  { src: globalImg, label: "World-class universities" },
+  { src: careerImg, label: "Career guidance" },
+  { src: testPrepImg, label: "Test preparation" },
+];
+
+const HeroSlides = () => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 4500);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="absolute inset-x-3 sm:inset-x-14 inset-y-4 rounded-[2rem] overflow-hidden border-4 border-white shadow-xl bg-brand-sky">
+      {SLIDES.map((s, n) => (
+        <img key={s.label} src={s.src} alt="" loading={n === 0 ? "eager" : "lazy"}
+             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${n === i ? "opacity-100" : "opacity-0"}`} />
+      ))}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-navy/70 to-transparent pt-10 pb-3 px-4 flex items-center justify-between">
+        <span className="text-xs sm:text-sm font-semibold text-white">{SLIDES[i].label}</span>
+        <span className="flex gap-1.5">{SLIDES.map((s, n) => <span key={s.label} className={`h-1.5 rounded-full transition-all ${n === i ? "w-5 bg-white" : "w-1.5 bg-white/50"}`} />)}</span>
+      </div>
+    </div>
+  );
+};
+
 const Note = ({ children, className = "", rotate = 0 }) => (
   <span style={{ "--r": `${rotate}deg`, transform: `rotate(${rotate}deg)` }}
-        className={`bob absolute font-hand t-lead-lg text-brand-navy leading-tight ${className}`}>
+        className={`bob absolute font-hand t-lead-lg text-brand-navy leading-tight rounded-lg bg-white/85 px-2 py-0.5 shadow-sm ${className}`}>
     {children}
   </span>
 );
@@ -37,21 +71,7 @@ const Hero = () => (
         {studentImg ? (
           <img src={studentImg} alt="" className="absolute bottom-0 left-1/2 -translate-x-1/2 h-full object-contain" />
         ) : (
-          <div className="absolute inset-x-3 sm:inset-x-14 inset-y-4 rounded-[2rem] bg-gradient-to-br from-brand-sky via-white to-brand-lilac border border-white shadow-inner grid place-items-center overflow-hidden">
-            <div className="absolute w-[230px] h-[230px] sm:w-[300px] sm:h-[300px] rounded-full border border-dashed border-brand-blue/30" />
-            <div className="absolute w-[150px] h-[150px] sm:w-[190px] sm:h-[190px] rounded-full border border-brand-blue/20" />
-            <div className="orbit absolute w-[230px] h-[230px] sm:w-[300px] sm:h-[300px]">
-              {[[GraduationCap, "top-0 left-1/2", "text-brand-navy"], [Plane, "top-1/2 right-0", "text-brand-orange"], [BarChart3, "bottom-0 left-1/2", "text-brand-green"], [Lightbulb, "top-1/2 left-0", "text-amber-500"]].map(([Icon, pos, col], i) => (
-                <span key={i} className={`absolute ${pos} -translate-x-1/2 -translate-y-1/2`}>
-                  <span className="orbit-rev block w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white shadow-lg grid place-items-center"><Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${col}`} /></span>
-                </span>
-              ))}
-            </div>
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-brand-blue to-brand-navy shadow-xl grid place-items-center">
-              <span className="pulse-ring absolute inset-0 rounded-full border-2 border-brand-blue/50" />
-              <Globe2 className="w-11 h-11 sm:w-14 sm:h-14 text-white" strokeWidth={1.4} />
-            </div>
-          </div>
+          <HeroSlides />
         )}
         <Note className="top-2 left-0" rotate={-6}>What are<br />my strengths?</Note>
         <Note className="top-0 right-0 text-right" rotate={5}>Which country<br />is right for me?</Note>

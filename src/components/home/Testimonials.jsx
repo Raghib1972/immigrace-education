@@ -15,6 +15,9 @@ const Testimonials = () => (
         </div>
         <Link to="/success-stories" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline whitespace-nowrap">View More Stories<ArrowRight className="w-4 h-4" /></Link>
       </div>
+      <div className="relative h-40 sm:h-56 rounded-3xl overflow-hidden mb-6 shadow-md" data-no-reveal>
+        <img src="/images/testimonials/testimonials-bg.jpg" alt="A group of happy students with books" width="1536" height="1024" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
+      </div>
       <div className="grid md:grid-cols-3 gap-4">
         {STORIES.map((s, i) => (
           <figure key={s.name} className="rounded-2xl bg-white border border-slate-100 shadow-sm p-5 flex flex-col">

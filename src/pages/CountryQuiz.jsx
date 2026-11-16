@@ -27,8 +27,15 @@ const CountryQuiz = () => {
       <section className="hero-wash">
         <div className="wrap pt-5 pb-8">
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Study Abroad", to: "/study-abroad" }, { label: "Country Quiz" }]} />
-          <h1 className="mt-8 t-h1 font-extrabold text-brand-navy tracking-tight">Which country should I study in?</h1>
-          <p className="mt-3 max-w-2xl t-lead text-brand-ink">Six quick questions. We'll rank the destinations that best match your budget, goals and lifestyle.</p>
+          <div className="mt-8 grid md:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
+            <div>
+              <h1 className="t-h1 font-extrabold text-brand-navy tracking-tight">Which country should I study in?</h1>
+              <p className="mt-3 max-w-2xl t-lead text-brand-ink">Six quick questions. We'll rank the destinations that best match your budget, goals and lifestyle.</p>
+            </div>
+            <div className="hidden md:block rounded-3xl overflow-hidden shadow-lg border-4 border-white" data-no-reveal>
+              <img src="/images/study-abroad/study-destinations.jpg" alt="A traveller sitting on a globe surrounded by landmarks" width="740" height="416" className="w-full h-auto" />
+            </div>
+          </div>
         </div>
       </section>
       <section className="section">

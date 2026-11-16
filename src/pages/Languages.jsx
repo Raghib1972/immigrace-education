@@ -5,6 +5,8 @@ import SectionHeader from "../components/common/SectionHeader";
 import PlanCards from "../components/prep/PlanCards";
 import Accordion from "../components/common/Accordion";
 import { LANGUAGES, LEVELS } from "../data/prepData";
+import europeImg from "../assets/countries/europe.jpg";
+import germanyFlag from "../assets/countries/germany.svg";
 
 const FAQS = [
   { q: "Do I need a language certificate?", a: "Some programs and visas ask for one (such as A2 or B1), and others don't. Check your target university or visa requirement before you commit to a level." },
@@ -17,8 +19,16 @@ const Languages = () => (
     <Seo title="French & German Courses" description="French and German language courses from A1 to B2 for study, work and life abroad." />
     <section className="hero-wash"><div className="wrap pt-5 pb-10">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Prepare", to: "/preparation" }, { label: "Languages" }]} />
-      <h1 className="mt-8 t-h1 font-extrabold text-brand-navy tracking-tight">French & German Courses</h1>
-      <p className="mt-3 max-w-2xl t-lead text-brand-ink">Open more doors for study, work and life abroad, from complete beginner to confident speaker.</p>
+      <div className="mt-8 grid md:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
+        <div>
+          <h1 className="t-h1 font-extrabold text-brand-navy tracking-tight">French & German Courses</h1>
+          <p className="mt-3 max-w-2xl t-lead text-brand-ink">Open more doors for study, work and life abroad, from complete beginner to confident speaker.</p>
+        </div>
+        <div className="hidden md:grid grid-cols-2 gap-3" aria-hidden="true">
+          <img src={europeImg} alt="" className="w-full h-32 object-cover rounded-2xl shadow-md border-4 border-white" />
+          <img src={germanyFlag} alt="" className="w-full h-32 object-cover rounded-2xl shadow-md border-4 border-white" />
+        </div>
+      </div>
     </div></section>
 
     <section className="section"><div className="wrap">

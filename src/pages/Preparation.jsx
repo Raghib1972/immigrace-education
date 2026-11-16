@@ -7,6 +7,9 @@ import SectionHeader from "../components/common/SectionHeader";
 import Accordion from "../components/common/Accordion";
 import { Ring, Meter } from "../components/viz/Charts";
 import { TEST_LIST, COMPARE, LAST_CHECKED } from "../data/prepData";
+import heroImg from "../assets/test/Test Preparation.jpg";
+import whyImg from "../assets/test/Why Choose Our Test Preparation.jpg";
+import readyImg from "../assets/test/ready.jpg";
 
 const WHY = [
   { icon: Target, title: "Personalised plan", text: "Built from your starting level and target score." },
@@ -35,7 +38,9 @@ const Preparation = () => (
             <Btn to="/preparation/mock-test" variant="outline" size="lg">Try a Free Mini Mock Test</Btn>
           </div>
         </div>
-        <div className="hidden md:block max-w-sm w-full mx-auto rounded-3xl bg-white/85 backdrop-blur border border-white shadow-xl p-5" data-no-reveal>
+        <div className="max-w-sm w-full mx-auto" data-no-reveal>
+        <img src={heroImg} alt="A student studying with books at a desk" width="1024" height="768" className="w-full h-44 md:h-40 object-cover rounded-3xl shadow-lg border-4 border-white" />
+        <div className="hidden md:block mt-4 rounded-3xl bg-white/85 backdrop-blur border border-white shadow-xl p-5">
           <p className="text-xs font-semibold text-brand-blue">Sample study plan</p>
           <div className="mt-3 flex items-center gap-5">
             <Ring value={0.78} size={96} stroke={9}><span><b className="block text-xl text-brand-navy leading-none">7.0</b><span className="text-[11px] text-brand-muted">target</span></span></Ring>
@@ -44,6 +49,7 @@ const Preparation = () => (
             </div>
           </div>
           <p className="mt-3 text-[11px] text-brand-muted">Illustrative. Your plan starts from your own level.</p>
+        </div>
         </div>
         </div>
       </div>
@@ -81,8 +87,11 @@ const Preparation = () => (
     <section className="section">
       <div className="wrap">
         <SectionHeader title="How we help you prepare" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {WHY.map(({ icon: Icon, title, text }) => <div key={title} className="rounded-2xl bg-brand-mint/70 p-5"><Icon className="w-7 h-7 text-brand-green" /><h3 className="mt-3 font-extrabold text-brand-navy">{title}</h3><p className="text-sm text-brand-muted mt-1">{text}</p></div>)}
+        <div className="grid lg:grid-cols-[0.8fr_1.4fr] gap-8 items-center">
+          <img src={whyImg} alt="An illustration of a student preparing at a desk" width="525" height="350" loading="lazy" className="w-full h-auto rounded-3xl bg-brand-lilac/60 p-3" />
+          <div className="grid sm:grid-cols-2 gap-4">
+            {WHY.map(({ icon: Icon, title, text }) => <div key={title} className="rounded-2xl bg-brand-mint/70 p-5"><Icon className="w-7 h-7 text-brand-green" /><h3 className="mt-3 font-extrabold text-brand-navy">{title}</h3><p className="text-sm text-brand-muted mt-1">{text}</p></div>)}
+          </div>
         </div>
       </div>
     </section>
@@ -91,7 +100,8 @@ const Preparation = () => (
 
     <section className="bg-brand-peach/70">
       <div className="wrap py-10 flex flex-col md:flex-row items-center justify-between gap-5">
-        <div><h2 className="t-h2 font-extrabold text-brand-navy tracking-tight">Not sure where to start?</h2><p className="mt-2 text-brand-ink">Talk to a counsellor about your test plan and target score.</p></div>
+        <img src={readyImg} alt="Two students writing notes together" width="1600" height="1066" loading="lazy" className="w-full md:w-56 h-32 object-cover rounded-2xl shadow-md" />
+        <div className="flex-1"><h2 className="t-h2 font-extrabold text-brand-navy tracking-tight">Not sure where to start?</h2><p className="mt-2 text-brand-ink">Talk to a counsellor about your test plan and target score.</p></div>
         <Btn to="/career/counselling" variant="navy" size="lg" arrow>Book a Free Consultation</Btn>
       </div>
     </section>

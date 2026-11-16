@@ -3,10 +3,15 @@ import Breadcrumbs from "./Breadcrumbs";
 import { SITE } from "../../utils/constants";
 
 /** sections: [{ heading, intro?, items?: string[], note?: string }] */
-const LegalPage = ({ title, updated, intro, sections }) => (
+const LegalPage = ({ title, updated, intro, sections, bg }) => (
   <>
     <Seo title={title} description={`${title} for Immigrace Education.`} />
-    <section className="hero-wash"><div className="wrap max-w-3xl pt-5 pb-8">
+    <section className="hero-wash relative overflow-hidden">
+      {bg && (<>
+        <img src={bg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/30" aria-hidden="true" />
+      </>)}
+      <div className="relative wrap max-w-3xl pt-5 pb-8">
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: title }]} />
       <h1 className="mt-8 t-h1 font-extrabold text-brand-navy tracking-tight">{title}</h1>
       <p className="mt-2 text-sm text-brand-muted">Last updated: {updated}</p>

@@ -96,8 +96,8 @@ const CareerReport = () => {
           <div className="rounded-2xl bg-brand-sky/80 p-6">
             <Globe2 className="w-7 h-7 text-brand-blue" />
             <h2 className="mt-3 text-xl font-extrabold text-brand-navy">Study destinations</h2>
-            <p className="mt-2 text-sm text-brand-ink">Start with our detailed guides for these countries. Canada, UK, USA and Germany are coming soon.</p>
-            <div className="mt-3 flex flex-wrap gap-2"><Btn to="/study-abroad/australia" size="sm" variant="outline">Australia</Btn><Btn to="/study-abroad/new-zealand" size="sm" variant="outline">New Zealand</Btn></div>
+            <p className="mt-2 text-sm text-brand-ink">Explore our detailed guides for six popular study destinations.</p>
+            <div className="mt-3 flex flex-wrap gap-2"><Btn to="/study-abroad/australia" size="sm" variant="outline">Australia</Btn><Btn to="/study-abroad/new-zealand" size="sm" variant="outline">New Zealand</Btn><Btn to="/study-abroad/canada" size="sm" variant="outline">Canada</Btn><Btn to="/study-abroad/united-states" size="sm" variant="outline">USA</Btn><Btn to="/study-abroad/united-kingdom" size="sm" variant="outline">UK</Btn><Btn to="/study-abroad/germany" size="sm" variant="outline">Germany</Btn></div>
           </div>
           <div className="rounded-2xl bg-brand-mint p-6">
             <h2 className="text-xl font-extrabold text-brand-navy">Your next steps</h2>

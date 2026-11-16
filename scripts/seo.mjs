@@ -18,7 +18,7 @@ const pages = [
   ["/career", "Career Discovery", "Take a free 5-minute career assessment and get personalised career matches, courses and study destinations.", 0.9],
   ["/career/counselling", "Career Counselling", "Book a free 1:1 career counselling session with Immigrace. Online or in-person, for students and parents.", 0.8],
   ["/education", "Find the Right Course", "Know your career goal? See the degrees and courses that lead there and where you can study them.", 0.7],
-  ["/study-abroad", "Study Abroad", "Compare countries, costs and requirements. Start with Australia and New Zealand, with Canada, USA, UK and Germany coming soon.", 0.9],
+  ["/study-abroad", "Study Abroad", "Compare Australia, New Zealand, Canada, the USA, the UK and Germany: costs, requirements, visas and post-study work for Indian students.", 0.9],
   ["/study-abroad/eligibility", "Eligibility Checker", "Check how realistic your profile is for studying in Australia and New Zealand.", 0.7],
   ["/study-abroad/country-quiz", "Which Country Should I Study In?", "Answer 6 questions and get a personalised ranking of study destinations.", 0.7],
   ["/preparation", "Test Preparation", "Expert-led IELTS, PTE and TOEFL preparation with live classes, practice and mock tests. Plus French and German.", 0.9],

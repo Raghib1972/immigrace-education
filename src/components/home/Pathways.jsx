@@ -2,6 +2,12 @@ import { Link } from "react-router-dom";
 import { Compass, FileText, Plane, Target, ArrowRight } from "lucide-react";
 import SectionHeader from "../common/SectionHeader";
 import { PATHWAYS } from "../../data/homeData";
+import careerImg from "../../assets/services/career.jpg";
+import courseImg from "../../assets/hero/Career-Counseling.jpg";
+import abroadImg from "../../assets/services/study-abroad.jpg";
+import prepareImg from "../../assets/services/test-preparation.jpg";
+
+const IMG = { discover: careerImg, course: courseImg, abroad: abroadImg, prepare: prepareImg };
 
 const ICONS = { Compass, FileText, Plane, Target };
 const TINT = { sky: "bg-brand-sky", peach: "bg-brand-peach", mint: "bg-brand-mint", lilac: "bg-brand-lilac" };
@@ -16,6 +22,7 @@ const Pathways = () => (
           const Icon = ICONS[p.icon];
           return (
             <article key={p.id} className={`flex flex-col rounded-2xl p-5 sm:p-6 ${TINT[p.tint]}`}>
+              <img src={IMG[p.id]} alt="" loading="lazy" className="w-full h-32 object-cover rounded-xl mb-4" />
               <div className="flex items-center justify-between">
                 <span className={`w-12 h-12 rounded-full grid place-items-center ${ICON_BG[p.tint]} ${p.accent}`}><Icon className="w-6 h-6" /></span>
                 <span className={`text-lg font-bold ${p.accent}`}>{p.n}</span>

@@ -1,10 +1,10 @@
 export const QUIZ_COUNTRIES = {
   au: { name: "Australia", slug: "australia", flag: "🇦🇺", live: true, blurb: "Big, diverse cities, practical courses and a defined post-study work visa." },
   nz: { name: "New Zealand", slug: "new-zealand", flag: "🇳🇿", live: true, blurb: "Calm, safe and close-knit, with strong support for students and nature-led fields." },
-  ca: { name: "Canada", slug: "canada", flag: "🇨🇦", live: false, blurb: "Welcoming and work-integrated programs, with cold winters." },
-  us: { name: "USA", slug: "united-states", flag: "🇺🇸", live: false, blurb: "Largest choice of universities and strong research and STEM options." },
-  uk: { name: "United Kingdom", slug: "united-kingdom", flag: "🇬🇧", live: false, blurb: "Shorter degrees and globally ranked universities." },
-  de: { name: "Germany", slug: "germany", flag: "🇩🇪", live: false, blurb: "Low-cost public universities and strong engineering." },
+  ca: { name: "Canada", slug: "canada", flag: "🇨🇦", live: true, blurb: "Welcoming and work-integrated programs, with cold winters." },
+  us: { name: "USA", slug: "united-states", flag: "🇺🇸", live: true, blurb: "Largest choice of universities and strong research and STEM options." },
+  uk: { name: "United Kingdom", slug: "united-kingdom", flag: "🇬🇧", live: true, blurb: "Shorter degrees and globally ranked universities." },
+  de: { name: "Germany", slug: "germany", flag: "🇩🇪", live: true, blurb: "Low-cost public universities and strong engineering." },
 };
 
 // Weights are a judgement-based guide, not data. Tune freely.

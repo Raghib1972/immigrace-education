@@ -6,6 +6,7 @@ import Btn from "../components/common/Button";
 import BookingForm from "../components/common/BookingForm";
 import { Ring } from "../components/viz/Charts";
 import { MOCK } from "../data/prepData";
+import readyImg from "../assets/test/ready.jpg";
 
 const band = (s) => s >= 8 ? ["Strong foundation", "Your basics look solid. A full mock test will show where to push your score higher. Focus on timing and the speaking and writing tasks."]
   : s >= 5 ? ["Developing", "You have a workable base with some gaps. A structured plan targeting grammar accuracy and vocabulary can lift your score."]
@@ -24,8 +25,13 @@ const MockTest = () => {
       <Seo title="Free Mini Mock Test" description="A quick 10-question English check to see where you stand before IELTS, PTE or TOEFL." />
       <section className="hero-wash"><div className="wrap pt-5 pb-8">
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Prepare", to: "/preparation" }, { label: "Mini Mock Test" }]} />
-        <h1 className="mt-8 t-h1 font-extrabold text-brand-navy tracking-tight">Free mini mock test</h1>
-        <p className="mt-3 max-w-2xl t-lead text-brand-ink">Ten quick questions on grammar, vocabulary and reading. It's a rough check, not an official test or a score prediction.</p>
+        <div className="mt-8 grid md:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
+          <div>
+            <h1 className="t-h1 font-extrabold text-brand-navy tracking-tight">Free mini mock test</h1>
+            <p className="mt-3 max-w-2xl t-lead text-brand-ink">Ten quick questions on grammar, vocabulary and reading. It's a rough check, not an official test or a score prediction.</p>
+          </div>
+          <img src={readyImg} alt="Two students writing answers on paper" width="1600" height="1066" className="hidden md:block w-full h-44 object-cover rounded-3xl shadow-lg border-4 border-white" />
+        </div>
       </div></section>
       <section className="section"><div className="wrap max-w-3xl">
         {!done ? (

@@ -3,11 +3,15 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Search } from "lucide-react";
 import Seo from "../components/common/Seo";
 import Breadcrumbs from "../components/common/Breadcrumbs";
+import Btn from "../components/common/Button";
+import { SITE, waLink } from "../utils/constants";
 import { POSTS, CATEGORIES, readTime, fmtDate } from "../data/blogPosts";
 
 const Card = ({ p, big }) => (
   <Link to={`/blog/${p.slug}`} className={`group rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex ${big ? "md:flex-row flex-col md:col-span-3" : "flex-col"}`}>
-    <div className={`grid place-items-center bg-gradient-to-br from-brand-sky to-brand-lilac t-h1 ${big ? "md:w-2/5 h-44 md:h-auto" : "h-36"}`} aria-hidden="true">{p.emoji}</div>
+    {big
+      ? <div className="relative md:w-2/5 h-44 md:h-auto"><img src="/images/blog/EducationBlog.jpg" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" /></div>
+      : <div className="grid place-items-center bg-gradient-to-br from-brand-sky to-brand-lilac t-h1 h-36" aria-hidden="true">{p.emoji}</div>}
     <div className="p-5 sm:p-6 flex flex-col flex-1">
       <span className="text-xs font-bold text-brand-blue">{CATEGORIES[p.category]}</span>
       <h2 className={`mt-1 font-extrabold text-brand-navy leading-snug group-hover:text-brand-blue ${big ? "t-h2" : "text-lg"}`}>{p.title}</h2>
@@ -45,6 +49,13 @@ const Blog = () => {
           </div>
         )}
       </div></section>
+      <section className="relative overflow-hidden bg-brand-navy text-white">
+        <img src="/images/blog/StayUpdated.jpg" alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70" />
+        <div className="relative wrap py-12 flex flex-col md:flex-row items-center justify-between gap-5">
+          <div><h2 className="t-h2 font-extrabold tracking-tight">Stay updated</h2><p className="mt-2 text-white/85 max-w-xl">Get new guides and rule changes for {SITE.name} students on WhatsApp, or ask a counsellor your question directly.</p></div>
+          <Btn href={waLink("Hi Immigrace, please keep me updated with new guides and study abroad news.")} variant="whatsapp" size="lg">Get updates on WhatsApp</Btn>
+        </div>
+      </section>
     </>
   );
 };

@@ -4,6 +4,7 @@ import Seo from "../components/common/Seo";
 import Breadcrumbs from "../components/common/Breadcrumbs";
 import BookingForm from "../components/common/BookingForm";
 import { AREA_LIST } from "../data/careerData";
+import { COUNTRY_LIST } from "../data/countries";
 import { ICONS } from "../components/career/CareerSections";
 
 const LEVELS = [["UG", "Bachelor's"], ["PG", "Master's"]];
@@ -50,7 +51,7 @@ const CourseFinder = () => {
               </div>
             </div>
             <aside className="space-y-4">
-              <div className="rounded-2xl bg-brand-sky/70 p-5"><h2 className="font-extrabold text-brand-navy">Where to study</h2><p className="text-sm text-brand-ink mt-1">See costs, universities and requirements.</p><div className="mt-3 flex flex-wrap gap-2"><Link to="/study-abroad/australia" className="rounded-lg bg-white border border-brand-blue/40 px-3 py-2 text-sm font-semibold text-brand-blue">🇦🇺 Australia</Link><Link to="/study-abroad/new-zealand" className="rounded-lg bg-white border border-brand-blue/40 px-3 py-2 text-sm font-semibold text-brand-blue">🇳🇿 New Zealand</Link></div></div>
+              <div className="rounded-2xl bg-brand-sky/70 p-5"><h2 className="font-extrabold text-brand-navy">Where to study</h2><p className="text-sm text-brand-ink mt-1">See costs, universities and requirements.</p><div className="mt-3 flex flex-wrap gap-2">{COUNTRY_LIST.map((c) => <Link key={c.slug} to={`/study-abroad/${c.slug}`} className="rounded-lg bg-white border border-brand-blue/40 px-3 py-2 text-sm font-semibold text-brand-blue">{c.flag} {c.name}</Link>)}</div></div>
               <BookingForm type="course-shortlist" source={`course-finder:${area.slug}:${level}`} title="Get a free course shortlist" button="Request Shortlist" defaultMessage={`I'd like a course shortlist for ${area.name} (${level === "UG" ? "Bachelor's" : "Master's"}).`} />
             </aside>
           </div>

@@ -1,7 +1,7 @@
 import LegalPage from "../components/common/LegalPage";
 
 const TermsOfService = () => (
-  <LegalPage title="Terms & Conditions" updated="January 16, 2026"
+  <LegalPage title="Terms & Conditions" updated="January 16, 2026" bg="/images/terms/terms-bg.jpg"
     intro="By enrolling in our services or using our website, you agree to the following terms and conditions."
     sections={[
       { heading: "Nature of services", intro: "Immigrace Education provides professional services including:", items: ["IELTS, PTE, SAT, GMAT, GRE, Duolingo, CELPIP preparation", "German & French language training", "Spoken English training", "Career counselling", "Study abroad guidance"], note: "Important: We do not guarantee visa approval, admission, or exam scores. Results depend on individual effort and eligibility." },

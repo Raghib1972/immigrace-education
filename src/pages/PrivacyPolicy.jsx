@@ -1,7 +1,7 @@
 import LegalPage from "../components/common/LegalPage";
 
 const PrivacyPolicy = () => (
-  <LegalPage title="Privacy Policy" updated="January 16, 2026"
+  <LegalPage title="Privacy Policy" updated="January 16, 2026" bg="/images/privacy/privacy-bg.jpg"
     intro="At Immigrace Education, accessible from https://immigraceducation.com, one of our main priorities is the privacy of our visitors and students. This Privacy Policy document contains types of information that is collected and recorded by Immigrace Education and how we use it."
     sections={[
       { heading: "Information we collect", intro: "We may collect personal information including but not limited to:", items: ["Name", "Phone number", "Email address", "Academic details", "Payment details", "Communication records"] },

@@ -8,6 +8,7 @@ import BookingForm from "../components/common/BookingForm";
 import { RangeBar } from "../components/viz/Charts";
 import NotFound from "./NotFound";
 import { COUNTRIES, COUNTRY_LIST, LAST_CHECKED } from "../data/countries";
+import { CountryHero } from "../components/study/CountryCard";
 
 const H2 = ({ children }) => <h2 className="t-h2 font-extrabold text-brand-navy tracking-tight mb-5">{children}</h2>;
 
@@ -23,7 +24,7 @@ const ComingSoon = ({ c }) => (
           <p className="mt-2 inline-block rounded-full bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1">Detailed guide coming soon</p>
           <p className="mt-4 t-lead text-brand-ink max-w-xl">We're building our full {c.name} guide. Meanwhile, our counsellors can talk you through your options today.</p>
           <ul className="mt-5 space-y-2">{c.highlights.map((h) => <li key={h} className="flex gap-2 text-brand-ink"><Check className="w-5 h-5 text-brand-green shrink-0" />{h}</li>)}</ul>
-          <p className="mt-6 text-sm text-brand-muted">Ready now? Explore <Link to="/study-abroad/australia" className="text-brand-blue font-semibold">Australia</Link> or <Link to="/study-abroad/new-zealand" className="text-brand-blue font-semibold">New Zealand</Link>.</p>
+          <p className="mt-6 text-sm text-brand-muted">Ready now? Explore <Link to="/study-abroad" className="text-brand-blue font-semibold">all study destinations</Link>.</p>
         </div>
         <BookingForm type="country-interest" source={c.slug} title={`Get notified or talk to us about ${c.name}`} button="Notify Me / Call Me" defaultMessage={`I'm interested in studying in ${c.name}.`} />
       </div>
@@ -43,7 +44,8 @@ const CountryDetail = () => {
       <section className="hero-wash">
         <div className="wrap pt-5 pb-10 sm:pb-14">
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Study Abroad", to: "/study-abroad" }, { label: c.name }]} />
-          <div className="mt-8 max-w-3xl">
+          <div className="mt-8 grid lg:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
+          <div className="max-w-3xl">
             <span className="t-h1" aria-hidden="true">{c.flag}</span>
             <h1 className="mt-2 t-h1 font-extrabold text-brand-navy tracking-tight">Study in {c.name}</h1>
             <p className="mt-2 text-xl text-brand-ink">{c.tagline}</p>
@@ -52,6 +54,11 @@ const CountryDetail = () => {
               <Btn to="/study-abroad/eligibility" variant="navy" size="lg" arrow>Check My Eligibility</Btn>
               <Btn href="#talk" variant="outline" size="lg">Talk to an Expert</Btn>
             </div>
+          </div>
+          <div className="relative h-44 sm:h-56 lg:h-64 rounded-3xl overflow-hidden shadow-xl border-4 border-white" data-no-reveal>
+            <CountryHero id={c.slug} />
+            <span className="absolute left-4 bottom-4 w-12 h-12 rounded-full bg-white shadow-lg grid place-items-center text-2xl" aria-hidden="true">{c.flag}</span>
+          </div>
           </div>
         </div>
       </section>
@@ -151,7 +158,7 @@ const CountryDetail = () => {
           <div>
             <h2 className="t-h2 font-extrabold text-brand-navy tracking-tight">Thinking about {c.name}?</h2>
             <p className="mt-3 text-brand-ink">Get a free 1:1 session. We'll check your profile honestly and tell you if {c.name} is a good fit, or if another option suits you better.</p>
-            <p className="mt-4 text-sm text-brand-muted">Compare with: {COUNTRY_LIST.filter((x) => x.status === "active" && x.slug !== c.slug).map((x) => <Link key={x.slug} to={`/study-abroad/${x.slug}`} className="font-semibold text-brand-blue">{x.name}</Link>)}</p>
+            <p className="mt-4 text-sm text-brand-muted">Compare with: {COUNTRY_LIST.filter((x) => x.status === "active" && x.slug !== c.slug).map((x, i) => <span key={x.slug}>{i > 0 && " · "}<Link to={`/study-abroad/${x.slug}`} className="font-semibold text-brand-blue">{x.name}</Link></span>)}</p>
           </div>
           <BookingForm type="country-interest" source={c.slug} title={`Talk to us about ${c.name}`} defaultMessage={`I'm interested in studying in ${c.name}.`} />
         </div>

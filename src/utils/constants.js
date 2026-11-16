@@ -20,9 +20,13 @@ export const NAV = [
     children: [
       { label: "Study in Australia", to: "/study-abroad/australia", desc: "Universities, costs, PR pathways" },
       { label: "Study in New Zealand", to: "/study-abroad/new-zealand", desc: "Quality education, welcoming culture" },
+      { label: "Study in Canada", to: "/study-abroad/canada", desc: "Work-linked programs, PGWP pathway" },
+      { label: "Study in USA", to: "/study-abroad/united-states", desc: "Top STEM and research, OPT" },
+      { label: "Study in UK", to: "/study-abroad/united-kingdom", desc: "1-year Master's, Graduate Route" },
+      { label: "Study in Germany", to: "/study-abroad/germany", desc: "Low tuition, strong engineering" },
       { label: "Eligibility Checker", to: "/study-abroad/eligibility", desc: "Find out if your profile is realistic" },
       { label: "Which Country Quiz", to: "/study-abroad/country-quiz", desc: "Get a personalised country ranking" },
-      { label: "All Countries", to: "/study-abroad", desc: "Canada, USA, UK, Germany coming soon" },
+      { label: "Compare All Countries", to: "/study-abroad", desc: "Six destinations side by side" },
     ],
   },
   {
@@ -60,7 +64,9 @@ export const FOOTER_LINKS = {
     { label: "Australia", to: "/study-abroad/australia" },
     { label: "New Zealand", to: "/study-abroad/new-zealand" },
     { label: "Canada", to: "/study-abroad/canada" },
-    { label: "UK, USA & Germany", to: "/study-abroad" },
+    { label: "USA", to: "/study-abroad/united-states" },
+    { label: "United Kingdom", to: "/study-abroad/united-kingdom" },
+    { label: "Germany", to: "/study-abroad/germany" },
   ],
   Prepare: [
     { label: "IELTS", to: "/preparation/ielts" },

@@ -29,10 +29,13 @@ const Career = () => (
             <Btn to="/career/counselling" variant="outline" size="lg"><Headphones className="w-4 h-4" />Talk to a Career Expert</Btn>
           </div>
         </div>
-        <div className="hidden md:block max-w-sm w-full mx-auto rounded-3xl bg-white/80 backdrop-blur border border-white shadow-xl p-4" data-no-reveal>
+        <div className="max-w-sm w-full mx-auto" data-no-reveal>
+        <img src="/images/about/cta-career-guidance.jpg" alt="A person standing at a fork, choosing between two paths" width="960" height="560" className="w-full h-40 md:h-36 object-cover rounded-3xl shadow-lg border-4 border-white" />
+        <div className="hidden md:block mt-4 rounded-3xl bg-white/80 backdrop-blur border border-white shadow-xl p-4">
           <p className="text-xs font-semibold text-brand-blue text-center">Sample career profile</p>
           <RadarChart size={300} data={[{ label: "Tech", value: 0.95 }, { label: "Health", value: 0.45 }, { label: "Business", value: 0.7 }, { label: "Engineering", value: 0.8 }, { label: "Creative", value: 0.35 }, { label: "Social", value: 0.5 }]} />
           <p className="text-[11px] text-brand-muted text-center">Your report shows your own profile like this.</p>
+        </div>
         </div>
         </div>
         <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
