@@ -9,6 +9,8 @@ import { RangeBar } from "../components/viz/Charts";
 import NotFound from "./NotFound";
 import { COUNTRIES, COUNTRY_LIST, LAST_CHECKED } from "../data/countries";
 import { CountryHero } from "../components/study/CountryCard";
+import CountryGuide from "../components/study/CountryGuide";
+import { GUIDES } from "../data/guides";
 
 const H2 = ({ children }) => <h2 className="t-h2 font-extrabold text-brand-navy tracking-tight mb-5">{children}</h2>;
 
@@ -36,6 +38,7 @@ const CountryDetail = () => {
   const { slug } = useParams();
   const c = COUNTRIES[slug];
   if (!c) return <NotFound />;
+  if (GUIDES[slug]) return <CountryGuide g={GUIDES[slug]} />;
   if (c.status === "soon") return <ComingSoon c={c} />;
 
   return (

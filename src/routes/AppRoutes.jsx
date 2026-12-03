@@ -26,6 +26,15 @@ const Languages = lazy(() => import("../pages/Languages"));
 const MockTest = lazy(() => import("../pages/MockTest"));
 const BlogPost = lazy(() => import("../pages/BlogPost"));
 const FAQs = lazy(() => import("../pages/FAQs"));
+const FreeTrial = lazy(() => import("../pages/FreeTrial"));
+const Admissions = lazy(() => import("../pages/Admissions"));
+const Scholarships = lazy(() => import("../pages/Scholarships"));
+const EducationLoans = lazy(() => import("../pages/EducationLoans"));
+const FreeCounselling = lazy(() => import("../pages/FreeCounselling"));
+const TestPreparation = lazy(() => import("../pages/TestPreparation"));
+const Ielts = lazy(() => import("../pages/Ielts"));
+const Pte = lazy(() => import("../pages/Pte"));
+const SpokenEnglish = lazy(() => import("../pages/SpokenEnglish"));
 
 const Fallback = () => (
   <div className="grid place-items-center min-h-screen" role="status" aria-label="Loading"><span className="w-9 h-9 rounded-full border-4 border-brand-sky border-t-brand-blue animate-spin" /></div>
@@ -42,9 +51,11 @@ const AppRoutes = () => (
     <Route path="/career/counselling" element={<CareerCounselling />} />
     <Route path="/career/areas/:slug" element={<CareerArea />} />
     <Route path="/career-counselling" element={<Navigate to="/career/counselling" replace />} />
+    <Route path="/career-discovery" element={<Career />} />
+    <Route path="/free-study-abroad-counselling" element={<FreeCounselling />} />
 
     {/* Pathway 2 - Education */}
-    <Route path="/education" element={<CourseFinder />} />
+    <Route path="/education" element={<Navigate to="/career#course-finder" replace />} />
 
     {/* Pathway 3 - Study abroad */}
     <Route path="/study-abroad" element={<StudyAbroad />} />
@@ -58,7 +69,21 @@ const AppRoutes = () => (
     <Route path="/preparation/languages" element={<Languages />} />
     <Route path="/preparation/mock-test" element={<MockTest />} />
     <Route path="/preparation/:test" element={<TestPrepDetail />} />
-    <Route path="/test-preparation" element={<Navigate to="/preparation" replace />} />
+    <Route path="/test-preparation" element={<TestPreparation />} />
+    <Route path="/test-preparation/ielts" element={<Ielts />} />
+    <Route path="/test-preparation/pte" element={<Pte />} />
+    <Route path="/test-preparation/spoken-english" element={<SpokenEnglish />} />
+    <Route path="/test-preparation/:test" element={<TestPrepDetail />} />
+    <Route path="/spoken-english" element={<Navigate to="/test-preparation/spoken-english" replace />} />
+    <Route path="/preparation/ielts" element={<Navigate to="/test-preparation/ielts" replace />} />
+    <Route path="/preparation/pte" element={<Navigate to="/test-preparation/pte" replace />} />
+    <Route path="/free-trial" element={<FreeTrial />} />
+    <Route path="/study-abroad/usa" element={<Navigate to="/study-abroad/united-states" replace />} />
+    <Route path="/study-abroad/uk" element={<Navigate to="/study-abroad/united-kingdom" replace />} />
+    <Route path="/admissions/application-guidance" element={<Admissions />} />
+    <Route path="/admissions" element={<Navigate to="/admissions/application-guidance" replace />} />
+    <Route path="/scholarships" element={<Scholarships />} />
+    <Route path="/education-loans" element={<EducationLoans />} />
 
     {/* Resources */}
     <Route path="/resources" element={<Navigate to="/blog" replace />} />

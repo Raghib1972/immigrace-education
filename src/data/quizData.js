@@ -1,5 +1,5 @@
 export const QUIZ_COUNTRIES = {
-  au: { name: "Australia", slug: "australia", flag: "🇦🇺", live: true, blurb: "Big, diverse cities, practical courses and a defined post-study work visa." },
+  au: { name: "Australia", slug: "australia", flag: "🇦🇺", live: true, blurb: "Big, diverse cities and a wide range of practical courses." },
   nz: { name: "New Zealand", slug: "new-zealand", flag: "🇳🇿", live: true, blurb: "Calm, safe and close-knit, with strong support for students and nature-led fields." },
   ca: { name: "Canada", slug: "canada", flag: "🇨🇦", live: true, blurb: "Welcoming and work-integrated programs, with cold winters." },
   us: { name: "USA", slug: "united-states", flag: "🇺🇸", live: true, blurb: "Largest choice of universities and strong research and STEM options." },

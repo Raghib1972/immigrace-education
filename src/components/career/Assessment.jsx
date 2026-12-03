@@ -54,8 +54,9 @@ const Assessment = () => {
         <div className="rounded-3xl bg-brand-sky/60 p-4 sm:p-8">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
             <div>
-              <h2 id="assess-h" className="t-h2 font-extrabold text-brand-navy tracking-tight">Take a 5-Minute Career Assessment</h2>
-              <p className="mt-2 text-brand-ink max-w-xl">Answer a few simple questions and get a personalised report with career suggestions, recommended courses and global study options.</p>
+              <h2 id="assess-h" className="t-h2 font-extrabold text-brand-navy tracking-tight">Discover Career Directions Worth Exploring</h2>
+              <p className="mt-2 text-brand-ink max-w-xl">Your interests, preferences and ambitions can provide useful clues about the kinds of work you may enjoy. Our short Career Discovery assessment helps you reflect on these factors and explore possible career areas, related courses and next steps.</p>
+              <p className="mt-2 text-sm text-brand-muted max-w-xl"><b className="text-brand-navy">Before you begin:</b> choose the answers that describe you best, not what you think you should choose. There are no right or wrong answers. Your results help you explore possibilities; they do not define your future.</p>
             </div>
             <div className="flex items-center gap-2 text-sm text-brand-ink"><Clock className="w-8 h-8 text-brand-blue" /><span>Takes only<br /><b>5-10 minutes</b></span></div>
           </div>

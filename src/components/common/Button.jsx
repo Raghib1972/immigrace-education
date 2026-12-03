@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 const variants = {
   primary: "bg-brand-blue text-white hover:bg-brand-blue-dark shadow-sm",
   navy: "bg-brand-navy text-white hover:bg-brand-ink shadow-sm",
+  orange: "bg-brand-orange text-white hover:bg-orange-600 shadow-md shadow-orange-500/20",
   outline: "bg-white text-brand-blue border border-brand-blue/50 hover:bg-brand-sky",
   whatsapp: "bg-[#25D366] text-white hover:bg-[#1EBE5A]",
   ghost: "text-brand-blue hover:bg-brand-sky",
